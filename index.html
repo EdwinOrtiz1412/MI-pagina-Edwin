@@ -3,71 +3,310 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mi primera pagina web</title>
-
+    <title>Mi primera página web</title>
     <link rel="stylesheet" href="style.css" />
   </head>
 
   <body>
-    <header>
-      <h1>Mi Página Personal</h1>
+    <header class="hero" id="inicio">
+      <div class="hero-contenido">
+        <p class="etiqueta-superior">Proyecto escolar interactivo</p>
+        <h1>Mi Página Personal</h1>
+        <p class="hero-texto">
+          Un sitio web con contenido dinámico, diseño moderno, multimedia y
+          mejores prácticas de experiencia de usuario.
+        </p>
+
+        <div class="hero-acciones">
+          <button class="btn-principal" onclick="abrirModal()">
+            Ver presentación del proyecto
+          </button>
+
+          <label class="switch-modo" title="Cambiar modo claro/oscuro">
+            <input type="checkbox" id="modoSwitch" onchange="toggleDarkMode()" />
+            <span class="slider">
+              <span class="icono-sol">☀️</span>
+              <span class="icono-luna">🌙</span>
+            </span>
+          </label>
+        </div>
+      </div>
     </header>
 
     <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#interactivo">Centro interactivo</a>
       <a href="#sobre-mi">Sobre mí</a>
       <a href="#pec">Proyecto PEC</a>
+      <a href="#galeria">Galería</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#contacto">Contacto</a>
     </nav>
 
-    <section id="sobre-mi">
-      <h2>Sobre mí</h2>
-      <img
-        src="img/imagen1.jpeg"
-        alt="Foto personal"
-        width="200px"
-        height="200px"
-      />
-      <h2>Ejemplo de prueba para demostración de cambios</h2>
+    <main>
+      <section id="interactivo" class="panel-interactivo">
+        <div class="section-header">
+          <p class="section-tag">Interacción</p>
+          <h2>Centro interactivo</h2>
+          <p class="intro-seccion">
+            Explora distintas áreas del proyecto usando botones dinámicos.
+          </p>
+        </div>
 
-      <p>Hola, mi nombre es Edwin.</p>
+        <div class="grid-botones">
+          <button onclick="toggleInfo('cuidados', this)">
+            Mostrar cuidados básicos
+          </button>
+          <button onclick="toggleInfo('vacunacion', this)">
+            Mostrar vacunación
+          </button>
+          <button onclick="toggleInfo('adopcion', this)">
+            Mostrar adopción responsable
+          </button>
+          <button onclick="toggleInfo('comunidad', this)">
+            Mostrar impacto comunitario
+          </button>
+        </div>
 
-      <p>Soy estudiante en el CECYCTEO-35.</p>
+        <div id="panelMensaje" class="mensaje-panel">
+          Aquí aparecerá la información interactiva del proyecto.
+        </div>
+      </section>
 
-      <p>Me gusta la tecnología y aprender sobre computación.</p>
+      <section id="sobre-mi">
+        <div class="section-header">
+          <p class="section-tag">Perfil</p>
+          <h2>Sobre mí</h2>
+        </div>
 
-      <img
-        src="img/qr_registro_1.png"
-        alt="Descripción de la imagen"
-        width="200px"
-        height="200px"
-      />
-    </section>
+        <div class="card-sobre-mi">
+          <img
+            src="img/imagen1.jpeg"
+            alt="Foto personal de Edwin"
+            width="220"
+            height="220"
+          />
 
-    <section id="pec">
-      <h2>Proyecto Escolar Comunitario</h2>
-      <p id="mensaje" style="display:none;"></p>
-      <button onclick="mostrarMensaje()">Mostrar mensaje</button>
+          <div class="sobre-mi-contenido">
+            <h3>Hola, soy Edwin</h3>
+            <p>Soy estudiante en el CECyTEO-35.</p>
+            <p>Me gusta la tecnología y aprender sobre computación.</p>
+            <p>
+              En esta página comparto parte de mi trabajo escolar y del proyecto
+              comunitario PEC.
+            </p>
 
-      <h3>Huellas: cuidado animal y salud comunitaria</h3>
+            <button onclick="toggleDatoCurioso(this)">
+              Mostrar dato curioso
+            </button>
 
-      <p>
-        Este proyecto busca promover el cuidado responsable de los perros en la
-        comunidad de San Antonino el Alto.
-      </p>
+            <p id="datoCurioso" class="mensaje-oculto">
+              Me interesa seguir aprendiendo sobre desarrollo web, diseño,
+              interfaces y programación.
+            </p>
+          </div>
+        </div>
 
-      <p>
-        La problemática principal es la presencia de perros en la vía pública,
-        muchos de ellos sin esterilizar o sin vacunas.
-      </p>
+        <div class="qr-box">
+          <img
+            src="img/qr_registro_1.png"
+            alt="Código QR"
+            width="180"
+            height="180"
+          />
+          <p>También puedes compartir esta información usando el código QR.</p>
+        </div>
+      </section>
 
-      <p>
-        A través de este proyecto se busca crear conciencia sobre el bienestar
-        animal y la salud comunitaria.
-      </p>
-    </section>
+      <section id="pec">
+        <div class="section-header">
+          <p class="section-tag">Proyecto</p>
+          <h2>Proyecto Escolar Comunitario</h2>
+          <p class="intro-seccion">
+            Huellas: cuidado animal y salud comunitaria
+          </p>
+        </div>
+
+        <div class="pec-grid">
+          <div class="pec-card">
+            <h3>Objetivo</h3>
+            <p>
+              Promover el cuidado responsable de los perros en la comunidad de
+              San Antonino el Alto.
+            </p>
+          </div>
+
+          <div class="pec-card">
+            <h3>Problemática</h3>
+            <p>
+              Existen perros en la vía pública, muchos de ellos sin esterilizar
+              o sin vacunas.
+            </p>
+          </div>
+
+          <div class="pec-card">
+            <h3>Propuesta</h3>
+            <p>
+              Crear conciencia sobre el bienestar animal y su relación con la
+              salud comunitaria.
+            </p>
+          </div>
+        </div>
+
+        <div class="acciones">
+          <button onclick="cambiarColorSeccion(this)">
+            Resaltar esta sección
+          </button>
+        </div>
+
+        <div id="feedbackVisual" class="feedback">
+          Se aplicó un cambio visual a la sección del proyecto.
+        </div>
+      </section>
+
+      <section id="galeria">
+        <div class="section-header">
+          <p class="section-tag">Multimedia</p>
+          <h2>Galería del proyecto</h2>
+          <p class="intro-seccion">
+            Una galería hace el sitio más visual y atractivo.
+          </p>
+        </div>
+
+        <div class="carrusel">
+          <button class="carrusel-btn" onclick="moverCarrusel(-1)">⟨</button>
+
+          <div class="carrusel-contenedor">
+            <img id="imagenCarrusel" src="img/imagen1.jpeg" alt="Galería del proyecto" />
+          </div>
+
+          <button class="carrusel-btn" onclick="moverCarrusel(1)">⟩</button>
+        </div>
+
+        <div class="indicadores">
+          <span class="punto activo" onclick="irAImagen(0)"></span>
+          <span class="punto" onclick="irAImagen(1)"></span>
+          <span class="punto" onclick="irAImagen(2)"></span>
+        </div>
+      </section>
+
+      <section id="video-proyecto">
+        <div class="section-header">
+          <p class="section-tag">Presentación</p>
+          <h2>Video del proyecto</h2>
+          <p class="intro-seccion">
+            Puedes presentar el propósito del proyecto con un video en ventana modal.
+          </p>
+        </div>
+
+        <div class="video-preview">
+          <p>
+            Haz clic para abrir la presentación en video del proyecto y mostrar
+            una experiencia más profesional.
+          </p>
+          <button onclick="abrirModal()">Abrir video de presentación</button>
+        </div>
+      </section>
+
+      <section id="preguntas">
+        <div class="section-header">
+          <p class="section-tag">Ayuda</p>
+          <h2>Preguntas frecuentes</h2>
+          <p class="intro-seccion">
+            Haz clic directamente sobre cada pregunta para ver la respuesta.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFAQ(this)">
+            ¿Por qué es importante vacunar a los perros?
+          </button>
+          <div class="faq-answer">
+            Porque ayuda a prevenir enfermedades y protege tanto a los animales
+            como a la comunidad.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFAQ(this)">
+            ¿Qué promueve el proyecto PEC?
+          </button>
+          <div class="faq-answer">
+            Promueve el cuidado responsable, la salud comunitaria y la conciencia
+            sobre el bienestar animal.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFAQ(this)">
+            ¿Cómo puedo apoyar esta iniciativa?
+          </button>
+          <div class="faq-answer">
+            Compartiendo información, cuidando a los animales y fomentando la
+            vacunación y esterilización.
+          </div>
+        </div>
+      </section>
+
+      <section id="contacto">
+        <div class="section-header">
+          <p class="section-tag">Contacto</p>
+          <h2>Comunicación</h2>
+        </div>
+
+        <div class="contacto-box">
+          <p>
+            Si deseas más información, puedes comunicarte directamente por
+            WhatsApp.
+          </p>
+
+          <a
+            class="btn-link"
+            href="https://wa.me/5210000000000"
+            target="_blank"
+          >
+            Contactar por WhatsApp
+          </a>
+        </div>
+      </section>
+    </main>
 
     <footer>
-      <p>2026 - Mi nombre</p>
+      <p>2026 - Edwin</p>
     </footer>
+
+    <a
+      href="https://wa.me/5210000000000"
+      class="whatsapp-float"
+      target="_blank"
+      title="Enviar mensaje por WhatsApp"
+    >
+      💬
+    </a>
+
+    <button class="top-float" onclick="volverArriba()" title="Volver arriba">
+      ↑
+    </button>
+
+    <div id="modalProyecto" class="modal">
+      <div class="modal-contenido">
+        <button class="cerrar" onclick="cerrarModal()">&times;</button>
+        <h2>Presentación del proyecto PEC</h2>
+        <p>
+          Este video puede utilizarse para explicar el propósito del proyecto,
+          su impacto y la importancia del cuidado animal en la comunidad.
+        </p>
+
+        <div class="video-contenedor">
+          <iframe
+            src="https://www.youtube.com/embed/tgbNymZ7vqY"
+            title="Video de presentación"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </div>
+
     <script src="script.js"></script>
   </body>
 </html>
