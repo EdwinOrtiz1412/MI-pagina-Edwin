@@ -25,7 +25,9 @@ body {
   color: var(--text);
   margin: 0;
   line-height: 1.6;
-  transition: background-color 0.3s, color 0.3s;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
 }
 
 body.modal-abierto {
@@ -108,7 +110,11 @@ section {
   border-radius: 18px;
   box-shadow: var(--shadow);
   border: 1px solid var(--border);
-  transition: background-color 0.3s, color 0.3s, border 0.3s, transform 0.2s;
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    border 0.3s,
+    transform 0.2s;
 }
 
 section:hover {
@@ -151,7 +157,11 @@ button,
   padding: 12px 18px;
   font-size: 16px;
   cursor: pointer;
-  transition: transform 0.2s, background-color 0.3s, box-shadow 0.3s, opacity 0.3s;
+  transition:
+    transform 0.2s,
+    background-color 0.3s,
+    box-shadow 0.3s,
+    opacity 0.3s;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -347,7 +357,9 @@ button:active,
   background-color: #c8d3dc;
   display: inline-block;
   cursor: pointer;
-  transition: transform 0.2s, background-color 0.3s;
+  transition:
+    transform 0.2s,
+    background-color 0.3s;
 }
 
 .punto:hover {
@@ -406,7 +418,9 @@ button:active,
   overflow: hidden;
   padding: 0 20px;
   color: var(--text-soft);
-  transition: max-height 0.35s ease, padding 0.35s ease;
+  transition:
+    max-height 0.35s ease,
+    padding 0.35s ease;
 }
 
 .faq-item.active .faq-answer {
@@ -713,4 +727,84 @@ body.dark-mode .pec-activo {
     width: 48px;
     height: 48px;
   }
+}
+
+/* ===== FORMULARIO ===== */
+
+.formulario {
+  margin-top: 20px;
+  display: grid;
+  gap: 18px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+}
+
+.campo label {
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.campo input,
+.campo textarea {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background-color: #fafcfe;
+  font-size: 15px;
+  transition:
+    border 0.25s,
+    box-shadow 0.25s,
+    background-color 0.25s;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
+  background-color: white;
+}
+
+/* Error */
+.error {
+  color: #e74c3c;
+  font-size: 13px;
+  margin-top: 4px;
+  min-height: 16px;
+}
+
+/* Input inválido */
+.campo input.invalido,
+.campo textarea.invalido {
+  border-color: #e74c3c;
+  background-color: #fff5f5;
+}
+
+/* Éxito */
+.mensaje-exito {
+  margin-top: 10px;
+  color: var(--primary-dark);
+  font-weight: bold;
+}
+
+/* ===== MODO OSCURO ===== */
+
+body.dark-mode .campo input,
+body.dark-mode .campo textarea {
+  background-color: #1c2833;
+  border-color: #2a3a49;
+  color: var(--text);
+}
+
+body.dark-mode .campo input:focus,
+body.dark-mode .campo textarea:focus {
+  background-color: #1f2e3a;
+}
+
+body.dark-mode .campo input.invalido,
+body.dark-mode .campo textarea.invalido {
+  background-color: #3a1f1f;
 }

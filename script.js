@@ -6,20 +6,20 @@ const contenidos = {
   adopcion:
     "🏠 Adopción responsable: implica brindar hogar, atención, alimento y compromiso a largo plazo.",
   comunidad:
-    "🌎 Impacto comunitario: el cuidado animal también mejora la seguridad, la higiene y la convivencia."
+    "🌎 Impacto comunitario: el cuidado animal también mejora la seguridad, la higiene y la convivencia.",
 };
 
 const estadoBotones = {
   cuidados: false,
   vacunacion: false,
   adopcion: false,
-  comunidad: false
+  comunidad: false,
 };
 
 const imagenesCarrusel = [
   "img/imagen1.jpeg",
   "img/qr_registro_1.png",
-  "img/imagen1.jpeg"
+  "img/imagen1.jpeg",
 ];
 
 let indiceActual = 0;
@@ -198,7 +198,7 @@ function actualizarCarrusel() {
 function volverArriba() {
   window.scrollTo({
     top: 0,
-    behavior: "smooth"
+    behavior: "smooth",
   });
 }
 
@@ -206,3 +206,74 @@ window.addEventListener("load", () => {
   aplicarModoGuardado();
   actualizarCarrusel();
 });
+
+const form = document.getElementById("contactForm");
+
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  let valido = true;
+
+  const nombre = document.getElementById("nombre");
+  const correo = document.getElementById("correo");
+  const telefono = document.getElementById("telefono");
+  const mensaje = document.getElementById("mensaje");
+
+  limpiarErrores();
+
+  // ===== VALIDACIONES =====
+
+  // Nombre
+  if (nombre.value.trim() === "") {
+    mostrarError(nombre, "El nombre es obligatorio");
+    valido = false;
+  }
+
+  // Correo
+  const regexCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!regexCorreo.test(correo.value.trim())) {
+    mostrarError(correo, "Correo no válido");
+    valido = false;
+  }
+
+  // Teléfono (solo números, mínimo 10 dígitos)
+  const regexTelefono = /^[0-9]{10,}$/;
+  if (!regexTelefono.test(telefono.value.trim())) {
+    mostrarError(telefono, "Teléfono inválido (mínimo 10 dígitos)");
+    valido = false;
+  }
+
+  // Mensaje
+  if (mensaje.value.trim() === "") {
+    mostrarError(mensaje, "El mensaje es obligatorio");
+    valido = false;
+  }
+
+  // ===== SI TODO ESTÁ BIEN =====
+  if (valido) {
+    document.getElementById("formSuccess").textContent =
+      "Mensaje enviado correctamente ✅";
+
+    form.reset();
+  }
+});
+
+// ===== FUNCIONES =====
+
+function mostrarError(input, mensaje) {
+  const small = input.parentElement.querySelector(".error");
+  small.textContent = mensaje;
+  input.classList.add("invalido");
+}
+
+function limpiarErrores() {
+  document.querySelectorAll(".error").forEach((el) => {
+    el.textContent = "";
+  });
+
+  document.querySelectorAll("input, textarea").forEach((el) => {
+    el.classList.remove("invalido");
+  });
+
+  document.getElementById("formSuccess").textContent = "";
+}

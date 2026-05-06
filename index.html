@@ -23,7 +23,11 @@
           </button>
 
           <label class="switch-modo" title="Cambiar modo claro/oscuro">
-            <input type="checkbox" id="modoSwitch" onchange="toggleDarkMode()" />
+            <input
+              type="checkbox"
+              id="modoSwitch"
+              onchange="toggleDarkMode()"
+            />
             <span class="slider">
               <span class="icono-sol">☀️</span>
               <span class="icono-luna">🌙</span>
@@ -177,7 +181,11 @@
           <button class="carrusel-btn" onclick="moverCarrusel(-1)">⟨</button>
 
           <div class="carrusel-contenedor">
-            <img id="imagenCarrusel" src="img/imagen1.jpeg" alt="Galería del proyecto" />
+            <img
+              id="imagenCarrusel"
+              src="img/imagen1.jpeg"
+              alt="Galería del proyecto"
+            />
           </div>
 
           <button class="carrusel-btn" onclick="moverCarrusel(1)">⟩</button>
@@ -195,7 +203,8 @@
           <p class="section-tag">Presentación</p>
           <h2>Video del proyecto</h2>
           <p class="intro-seccion">
-            Puedes presentar el propósito del proyecto con un video en ventana modal.
+            Puedes presentar el propósito del proyecto con un video en ventana
+            modal.
           </p>
         </div>
 
@@ -232,8 +241,8 @@
             ¿Qué promueve el proyecto PEC?
           </button>
           <div class="faq-answer">
-            Promueve el cuidado responsable, la salud comunitaria y la conciencia
-            sobre el bienestar animal.
+            Promueve el cuidado responsable, la salud comunitaria y la
+            conciencia sobre el bienestar animal.
           </div>
         </div>
 
@@ -270,6 +279,45 @@
         </div>
       </section>
     </main>
+    <section id="formulario-contacto">
+      <div class="section-header">
+        <p class="section-tag">Formulario</p>
+        <h2>Envíame un mensaje</h2>
+        <p class="intro-seccion">
+          Completa el formulario y me pondré en contacto contigo.
+        </p>
+      </div>
+
+      <form id="contactForm" class="formulario" novalidate>
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" required />
+          <small class="error"></small>
+        </div>
+
+        <div class="campo">
+          <label for="correo">Correo electrónico</label>
+          <input type="email" id="correo" name="correo" required />
+          <small class="error"></small>
+        </div>
+
+        <div class="campo">
+          <label for="telefono">Teléfono</label>
+          <input type="tel" id="telefono" name="telefono" required />
+          <small class="error"></small>
+        </div>
+
+        <div class="campo">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" rows="4" required></textarea>
+          <small class="error"></small>
+        </div>
+
+        <button type="submit" class="btn-principal">Enviar mensaje</button>
+
+        <p id="formSuccess" class="mensaje-exito"></p>
+      </form>
+    </section>
 
     <footer>
       <p>2026 - Edwin</p>
